@@ -1,0 +1,10 @@
+{
+  "name": "xytrox-learn",
+  "version": "1.0.0",
+  "description": "Xytrox Learn - Modern AI & Personalised Learning Platform for Secondary School and University Students",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

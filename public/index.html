@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#6d28d9" />
+  <title>Xytrox Learn — AI Personalised Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Dynamic Landing, 9-Step Onboarding & Dynamic Loading Overlay -->
+  <div id="experienceOverlay" class="experience-overlay hidden" aria-live="polite"></div>
+
+  <div class="app-shell" id="appShell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <defs>
+              <linearGradient id="xytroxGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#a855f7" />
+                <stop offset="100%" stop-color="#6d28d9" />
+              </linearGradient>
+            </defs>
+            <rect width="36" height="36" rx="10" fill="url(#xytroxGrad)" />
+            <path d="M10.5 11.5L18 18L25.5 11.5M10.5 24.5L18 18L25.5 24.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="18" cy="18" r="2.2" fill="#f5f3ff" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Xytrox Learn</span>
+          <span class="brand-tag">AI Study OS</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="tutor">
+          <span class="nav-icon">✦</span>
+          <span>Stacey AI</span>
+          <span class="nav-pill">Chat</span>
+        </button>
+        <button class="nav-item" data-view="flashcards">
+          <span class="nav-icon">▤</span>
+          <span>Flashcards</span>
+        </button>
+        <button class="nav-item" data-view="quiz">
+          <span class="nav-icon">◈</span>
+          <span>Adaptive Quiz</span>
+        </button>
+        <button class="nav-item" data-view="notes">
+          <span class="nav-icon">✎</span>
+          <span>Notes &amp; Uploads</span>
+        </button>
+        <button class="nav-item" data-view="progress">
+          <span class="nav-icon">◔</span>
+          <span>Progress</span>
+        </button>
+        <button class="nav-item" data-view="community">
+          <span class="nav-icon">◎</span>
+          <span>Study Room</span>
+        </button>
+        <button class="nav-item" data-view="focus">
+          <span class="nav-icon">◷</span>
+          <span>Focus Timer</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item settings-nav-btn" data-view="settings">
+          <span class="nav-icon">⚙</span>
+          <span>Settings</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">☰</button>
+          <div class="topbar-brand-pill" id="topbarTrackLabel">Personalised Study OS</div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="stat-pill streak-pill" title="Daily study streak">
+            <span>🔥</span>
+            <span id="streakValue">9d streak</span>
+          </div>
+          <div class="stat-pill xp-pill" title="Learning XP">
+            <span>⚡</span>
+            <span id="xpValue">2,480 XP</span>
+          </div>
+          <button class="icon-btn notif-btn" id="notifBtn" title="Notifications" aria-label="Notifications">
+            <span>🔔</span>
+            <span class="notif-badge hidden" id="notifBadge">0</span>
+          </button>
+          <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark / Light mode" aria-label="Toggle theme">◐</button>
+          <button class="avatar-badge" id="avatarInitial" title="Open Student Profile" aria-label="Open Student Profile">A</button>
+        </div>
+      </header>
+
+      <main class="content-area" id="appContent">
+        <!-- Dynamic views rendered by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Convenient Bottom Navigation for Android & iOS -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile navigation">
+    <button class="mb-nav-btn active" data-view="dashboard"><span>⌂</span><small>Home</small></button>
+    <button class="mb-nav-btn" data-view="tutor"><span>✦</span><small>Stacey</small></button>
+    <button class="mb-nav-btn" data-view="community"><span>◎</span><small>Room</small></button>
+    <button class="mb-nav-btn" data-view="progress"><span>◔</span><small>Progress</small></button>
+    <button class="mb-nav-btn" data-view="settings"><span>⚙</span><small>Settings</small></button>
+  </nav>
+
+  <div id="appModalRoot"></div>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
