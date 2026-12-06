@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: xytrox-learn
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.mjs
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "20"

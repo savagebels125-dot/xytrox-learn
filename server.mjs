@@ -10,6 +10,7 @@ const __dirname = path.dirname(__filename);
 const PUBLIC_DIR = path.join(__dirname, "public");
 const DB_PATH = path.join(__dirname, "data", "db.json");
 const PORT = Number(process.env.PORT || 4173);
+const HOST = process.env.HOST || "0.0.0.0";
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -880,6 +881,10 @@ const server = http.createServer(async (req, res) => {
     const reqUrl = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
     const pathname = decodeURIComponent(reqUrl.pathname);
 
+    if (pathname === "/healthz") {
+      return sendJson(res, 200, { ok: true, app: "xytrox-learn" });
+    }
+
     if (pathname.startsWith("/api/")) {
       return await handleApi(req, res, pathname);
     }
@@ -905,8 +910,8 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, "127.0.0.1", () => {
-  console.log(`Xytrox Learn running at http://127.0.0.1:${PORT}`);
+server.listen(PORT, HOST, () => {
+  console.log(`Xytrox Learn running at http://${HOST}:${PORT}`);
   // Automatic Sunday 8:00 PM leaderboard reset check every 60 seconds
   setInterval(() => {
     const db = loadDb();
