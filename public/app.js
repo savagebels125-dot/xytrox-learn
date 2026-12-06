@@ -2781,8 +2781,35 @@ function renderSettings(root) {
   }
 }
 
+/* ---------------- PWA SERVICE WORKER & INSTALL PROMPT ---------------- */
+let deferredInstallPrompt = null;
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const btn = $("#installAppBtn");
+  if (btn) btn.classList.remove("hidden");
+});
+
 /* ---------------- INIT & GLOBAL EVENTS ---------------- */
 async function init() {
+  const installBtn = $("#installAppBtn");
+  if (installBtn) {
+    installBtn.onclick = async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installBtn.classList.add("hidden");
+    };
+  }
+
   state.db = await api("/api/state");
   syncHeader();
 

@@ -1710,3 +1710,99 @@ html[data-theme="light"] .quote-banner {
 .notif-badge.hidden {
   display: none;
 }
+
+/* PWA Install Button & Android / Mobile Layout Fixes */
+.hidden {
+  display: none !important;
+}
+
+html, body, .app-shell, .main-wrap {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 760px) {
+  .sidebar {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .sidebar.open {
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .topbar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .topbar-left, .topbar-right {
+    gap: 6px;
+    min-width: 0;
+  }
+  .topbar-brand-pill {
+    font-size: 0.74rem;
+    padding: 5px 10px;
+    max-width: 125px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .stat-pill {
+    padding: 5px 9px;
+    font-size: 0.75rem;
+  }
+  .content-area {
+    padding: 14px 12px calc(92px + env(safe-area-inset-bottom));
+  }
+  .card {
+    padding: 15px;
+    border-radius: 14px;
+  }
+  .hero-banner {
+    padding: 16px;
+  }
+  .hero-title {
+    font-size: 1.25rem;
+  }
+  .page-title {
+    font-size: 1.38rem;
+  }
+  .stacey-header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 14px;
+  }
+  .chat-box {
+    min-height: 48vh;
+    max-height: 55vh;
+    padding: 12px;
+  }
+  .msg {
+    max-width: 92%;
+    word-break: break-word;
+    font-size: 0.88rem;
+  }
+  .quick-boxes-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .quick-box {
+    padding: 14px 12px;
+  }
+  .onboard-card {
+    padding: 20px 16px;
+  }
+  .toast-container {
+    bottom: calc(80px + env(safe-area-inset-bottom));
+    right: 12px;
+    left: 12px;
+  }
+  .toast {
+    text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .topbar-brand-pill {
+    display: none;
+  }
+}
